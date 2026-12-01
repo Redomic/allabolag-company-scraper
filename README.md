@@ -2,7 +2,7 @@
 
 Get Swedish companies from allabolag.se as a spreadsheet: organisation number, industry (SNI code), address, employees, revenue, profit, equity ratio, growth, CEO and board roles, and the tax and VAT registration status. Search by name or keyword, list every company in an industry and region, or follow the companies registered in Sweden this week.
 
-**Run it in the cloud, no setup:** [https://apify.com/redomic/allabolag-company-scraper](https://apify.com/redomic/allabolag-company-scraper). Works on Apify's free plan; about $0.40 per 1,000 results
+**Run it in the cloud, no setup:** [https://apify.com/redomic/allabolag-company-scraper](https://apify.com/redomic/allabolag-company-scraper). Works on Apify's free plan; about $1.20 per 1,000 results
 (less on paid plans). Schedules, API, webhooks and CSV/Excel/JSON export are built in.
 
 ## What you get
@@ -57,6 +57,14 @@ Buyers checking who they are dealing with get `certificates`: the UC Sigill and 
 
 A scheduled monitor run also reports a newly granted or renewed mark as a change to that company.
 
+Buyers screening for counterparty risk get `statusRemarkDetails`: the dated status remarks allabolag publishes, such as a bankruptcy or liquidation, with the date it was recorded. Companies with no published remark leave the field out. For Aveny Sb AB (org 5590948013):
+
+```json
+"statusRemarkDetails": [
+  { "desc": "Konkurs inledd", "date": "2026-04-29" }
+]
+```
+
 Buyers building a visual lead list get `logo`: the direct image URL allabolag publishes for the company, ready to drop into a CRM or a spreadsheet that displays pictures. It comes on the search card as well as the company page, so a lead list shows it before any enrichment, and companies with no published logo leave the field out. For Bygg Dialog AB (org 5567056097), a "bygg" search returns:
 
 ```json
@@ -68,90 +76,70 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
 
 ```json
 {
-  "orgNumber": "5560743089",
-  "name": "Volvo Personvagnar Aktiebolag",
-  "marketingProtection": false,
-  "address": "Karossvägen 2",
-  "postalCode": "405 31",
-  "postPlace": "Göteborg",
-  "municipality": "Göteborg",
-  "county": "Västra Götaland",
-  "industry": "29101 Tillverkning av personbilar och andra lätta motorfordon",
-  "sniCode": "29101",
-  "sniName": "Tillverkning av personbilar och andra lätta motorfordon",
-  "latitude": 57.72335174,
-  "longitude": 11.84670026,
-  "employees": 20190,
-  "revenueKSEK": 244217000,
-  "profitKSEK": -7276000,
-  "currency": "SEK",
-  "accountsScope": "legal_entity",
-  "url": "https://www.allabolag.se/5560743089",
-  "equityRatio": 29.4,
-  "fTaxRegistered": true,
-  "fTaxDescription": "Ja, registrerad för F-skatt",
-  "vatRegistered": true,
-  "payrollTaxRegistered": true,
-  "shareCapitalKSEK": 724889,
+  "orgNumber": "5560360793",
+  "name": "SAAB Aktiebolag",
+  "legalForm": "Publikt aktiebolag",
+  "companyFormCode": "Publikt aktiebolag",
+  "status": "ACTIVE",
   "paymentRemarks": false,
   "announcements": [
     {
-      "id": "990e3f217e62af71a3232d24e5e2d99226914d19",
-      "date": "23.09.2026",
-      "text": "Adress",
-      "type": "CONTACT_ADDRESS"
+      "id": "07e716945b414b7e1d475637ffa194d841d3e389",
+      "date": "12.10.2026",
+      "text": "Firmatecknare",
+      "type": "SIGNATORY"
     },
     {
-      "id": "902c8d6dcaffc3fa9fc5f214483d66379de6a07b",
-      "date": "28.05.2026",
-      "text": "Årsredovisning",
-      "type": "REGISTERED_ANNUAL_REPORT"
-    },
-    {
-      "id": "8b20ad2ecaf8ed3612a140ced6d6d22fc698ffce",
-      "date": "26.02.2026",
+      "id": "3e83c61e87127479bdb783ce0b6c5ab6e6a911fe",
+      "date": "14.09.2026",
       "text": "Bransch",
       "type": "INDUSTRY"
     },
     {
-      "id": "6b8f2fc19d44e1cdc975f9f60709a45f6a0af270",
+      "id": "0373d18d6616e16040adfa9e615c753990fc1bb9",
+      "date": "23.06.2026",
+      "text": "Årsredovisning",
+      "type": "REGISTERED_ANNUAL_REPORT"
+    },
+    {
+      "id": "6674dfa131fd65ab239cfd3de1d1887b9a118bb1",
       "date": "01.12.2025",
       "text": "Bransch",
       "type": "INDUSTRY"
     },
     {
-      "id": "7510109e01bd8e5d91aafd863bae5ed88bbcf522",
-      "date": "05.11.2025",
-      "text": "Fusion övertagande företag",
-      "type": "MERGER_EATER"
+      "id": "12f9e59c7d7d153c9ddac296c30ea6b969180294",
+      "date": "18.11.2025",
+      "text": "Bransch",
+      "type": "INDUSTRY"
     },
     {
-      "id": "203d2db19797fee668444672ab3b24b0e537a4e4",
-      "date": "29.08.2025",
-      "text": "Fusion övertagande företag",
-      "type": "MERGER_EATER"
+      "id": "9676e077cb0508ef520ad465d867f8ede064e8f7",
+      "date": "07.10.2025",
+      "text": "Bransch",
+      "type": "INDUSTRY"
     },
     {
-      "id": "2ca465d73347c223d2b9628f723d217b275d274b",
-      "date": "17.05.2025",
-      "text": "Årsredovisning",
-      "type": "REGISTERED_ANNUAL_REPORT"
-    },
-    {
-      "id": "ade8bea35728215f0287a25fc9d7d554843050ad",
-      "date": "14.05.2025",
-      "text": "Fusion övertagande företag",
-      "type": "MERGER_EATER"
-    },
-    {
-      "id": "cf9b8c0678975bbe296379586299cec257ec8f97",
-      "date": "06.05.2025",
+      "id": "265971f375d9ec3c37fca53f9ffa67d1ed8c5f71",
+      "date": "24.09.2025",
       "text": "Firmatecknare",
       "type": "SIGNATORY"
     },
     {
-      "id": "a5c0695aa3547d6ef03296e05ebdfaaf2cf1c171",
-      "date": "29.04.2025",
+      "id": "11058efc588a392c52d13ef3f4cfed010b3bd02b",
+      "date": "29.07.2025",
+      "text": "Årsredovisning",
+      "type": "REGISTERED_ANNUAL_REPORT"
+    },
+    {
+      "id": "b197b7b53c07f5c00938aecda65ad1528ddc54d3",
+      "date": "16.04.2025",
+      "text": "Firmatecknare",
+      "type": "SIGNATORY"
+    },
+    {
+      "id": "2133e3e4ece5bf26a0b5ee17c73de608ad85b7f2",
+      "date": "06.09.2024",
       "text": "Firmatecknare",
       "type": "SIGNATORY"
     }
@@ -159,121 +147,115 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
   "signatories": [
     "Firman tecknas av styrelsen",
     "Firman tecknas två i förening av",
-    "Fager, Hanna Viola",
-    "Hansson, Karl Fredrik",
-    "Hu, Yanhang",
-    "Samuelsson, Håkan",
+    "Bäremo, Inga Annika",
+    "Carp, Anders Rasool",
+    "Eliasson, Lena Kristina",
+    "Johansson, Bengt Mikael",
+    "Wallenberg, Marcus",
+    "Wijkander, Anna Karin",
+    "Firman tecknas av en av",
+    "Bäremo, Inga Annika",
+    "Carp, Anders Rasool",
+    "Eliasson, Lena Kristina",
+    "Johansson, Bengt Mikael",
+    "Wallenberg, Marcus",
+    "Wijkander, Anna Karin",
+    "i",
+    "förening med en av",
+    "Bergholm, Carl-Johan Otto",
+    "Karlsson, Eva Anna Sofia",
+    "Wandt, Hans Marcus",
+    "Wicksell, Mats Fredrik",
     "Dessutom har verkställande direktören rätt att teckna firman",
     "beträffande löpande förvaltningsåtgärder"
   ],
-  "legalForm": "Aktiebolag",
-  "companyFormCode": "Aktiebolag",
+  "marketingProtection": false,
+  "registeredDate": "1937-04-26",
+  "address": "Bröderna Ugglas Gata",
+  "postalCode": "581 88",
+  "postPlace": "Linköping",
+  "municipality": "Linköping",
+  "county": "Östergötland",
+  "industry": "30320 Tillverkning av militära luftfartyg, rymdfarkoster o.d.",
   "industries": [
-    "29101 Tillverkning av personbilar och andra lätta motorfordon",
-    "29200 Tillverkning av karosserier för motorfordon; tillverkning av släpfordon och påhängsvagnar",
-    "46720 Partihandel med reservdelar och tillbehör till motorfordon",
-    "27110 Tillverkning av elmotorer, generatorer och transformatorer",
+    "30320 Tillverkning av militära luftfartyg, rymdfarkoster o.d.",
+    "26510 Tillverkning av instrument och apparater för mätning, provning och navigering",
+    "26200 Tillverkning av datorer och kringutrustning",
+    "26300 Tillverkning av kommunikationsutrustning",
+    "26700 Tillverkning av optiska instrument, magnetiska och optiska medier samt fotoutrustning",
+    "25300 Tillverkning av vapen och ammunition",
+    "26400 Tillverkning av hemelektronik",
+    "71123 Teknisk konsultverksamhet inom elteknik",
     "72109 Annan naturvetenskaplig och teknisk forskning och utveckling",
-    "38214 Återvinning av källsorterat material",
-    "71200 Teknisk provning och analys",
-    "62100 Dataprogrammering",
     "70100 Verksamheter som utövas av huvudkontor",
-    "29320 Tillverkning av andra delar och tillbehör till motorfordon"
+    "46141 Provisionshandel med maskiner, industriell utrustning, fartyg och luftfartyg utom kontorsutrustning och datorer",
+    "62201 Datakonsultverksamhet",
+    "33180 Reparation och underhåll av militära stridsfordon, skepp, båtar, luftfartyg och rymdfarkoster",
+    "43210 Elinstallationer",
+    "52230 Stödverksamhet avseende lufttransport",
+    "62100 Dataprogrammering",
+    "51211 Reguljär lufttransport av gods",
+    "25530 Metallegoarbeten",
+    "46649 Partihandel med diverse andra maskiner och diverse annan utrustning",
+    "71122 Teknisk konsultverksamhet inom industriteknik"
   ],
-  "companyDescription": "Bolagets syfte är att erbjuda konsumenter frihet att färdas på ett personligt, hållbart och säkert sätt. För att uppnå detta syfte kommer bolaget både direkt och genom dotterbolag eller partnerskap utveckla, tillverka, marknadsföra och försälja bilar och erbjuda abonnemang på bilar och andra mobilitetstjänster för transport av människor och gods. Bolaget kommer även att bedriva annan verksamhet för att uppnå ovan syfte, både direkt och indirekt samt genom ägande i andra bolag.",
+  "sniCode": "30320",
+  "sniName": "Tillverkning av militära luftfartyg, rymdfarkoster o.d.",
+  "latitude": 58.40146999952135,
+  "longitude": 15.65943900000008,
+  "companyDescription": "Föremålet för bolagets verksamhet är att direkt eller indirekt utveckla, tillverka, försälja och underhålla produkter inom flyg-, verkstads- och elektronik- industrin samt tillhandahålla tekniska tjänster och bedriva konsultverksamhet inom elektronik-, tele- och dataområdena. Verksamheten är främst inriktad på försvarsmateriel. Bolaget skall vidare äga och förvalta fast och lös egendom, köpa och sälja rättigheter och utöva finansieringsverksamhet samt driva annan därmed förenlig verksamhet.",
   "estimatedTurnover": "> 10000000",
   "turnoverYear": 2025,
   "gazelle": false,
   "mortgages": false,
-  "parentCompanyName": "Volvo Car AB",
-  "parentCompanyOrgNumber": "5568108988",
-  "parentCompanyCountryCode": "SE",
-  "numberOfSubsidiaries": 64,
-  "numberOfCompaniesInGroup": 111,
-  "shareholders": [
-    {
-      "name": "Volvo Car AB",
-      "share": null,
-      "numberOfShares": 1,
-      "companyId": "5568108988"
-    }
-  ],
-  "status": "ACTIVE",
-  "registeredDate": "1960-10-28",
-  "ceo": "Verkställande direktör",
-  "ceoTitle": "Verkställande direktör",
-  "ceoName": "Håkan Samuelsson",
-  "chairmanName": "Håkan Samuelsson",
-  "boardTitles": [
-    "Ordförande",
-    "Ledamot",
-    "Ledamot",
-    "Ledamot"
-  ],
-  "boardMembers": [
-    {
-      "name": "Håkan Samuelsson",
-      "role": "Verkställande direktör"
-    },
-    {
-      "name": "Håkan Samuelsson",
-      "role": "Ordförande"
-    },
-    {
-      "name": "Karl Fredrik Hansson",
-      "role": "Ledamot"
-    },
-    {
-      "name": "Yanhang Hu",
-      "role": "Ledamot"
-    },
-    {
-      "name": "Håkan Samuelsson",
-      "role": "Ledamot"
-    }
-  ],
-  "revenueGrowthPct": -19.3,
-  "profitGrowthPct": -143.91,
+  "employees": 13092,
+  "revenueKSEK": 43101000,
+  "profitKSEK": 2632000,
+  "equityRatio": 30.2,
+  "revenueGrowthPct": 18.44,
+  "profitGrowthPct": 2.61,
   "fiscalYear": "2025",
+  "currency": "SEK",
+  "accountsScope": "legal_entity",
   "accounts": [
     {
       "fiscalYear": "2025",
-      "revenueKSEK": 244217000,
-      "profitKSEK": -7843000,
-      "equityRatio": 29.4,
-      "employees": 20190,
+      "revenueKSEK": 43101000,
+      "profitKSEK": 2632000,
+      "equityRatio": 30.2,
+      "employees": 13092,
       "accountsScope": "legal_entity"
     },
     {
       "fiscalYear": "2024",
-      "revenueKSEK": 302609000,
-      "profitKSEK": 17862000,
-      "equityRatio": 30.8,
-      "employees": 19317,
+      "revenueKSEK": 36390000,
+      "profitKSEK": 2565000,
+      "equityRatio": 34,
+      "employees": 11631,
       "accountsScope": "legal_entity"
     },
     {
       "fiscalYear": "2023",
-      "revenueKSEK": 300276000,
-      "profitKSEK": 13443000,
-      "equityRatio": 25.9,
-      "employees": 19340,
+      "revenueKSEK": 29234000,
+      "profitKSEK": 2107000,
+      "equityRatio": 34.4,
+      "employees": 10448,
       "accountsScope": "legal_entity"
     },
     {
       "fiscalYear": "2022",
-      "revenueKSEK": 215905000,
-      "profitKSEK": 5256000,
-      "equityRatio": 23.1,
-      "employees": 18858,
+      "revenueKSEK": 24133000,
+      "profitKSEK": 1336000,
+      "equityRatio": 35,
+      "employees": 9744,
       "accountsScope": "legal_entity"
     },
     {
       "fiscalYear": "2021",
-      "revenueKSEK": 203205000,
-      "profitKSEK": 8050000,
-      "equityRatio": 20.1,
-      "employees": 17936,
+      "revenueKSEK": 23496000,
+      "profitKSEK": 1116000,
+      "equityRatio": 34.2,
+      "employees": 9782,
       "accountsScope": "legal_entity"
     }
   ],
@@ -286,7 +268,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
       "items": [
         {
           "code": "ADI",
-          "amount": 195000
+          "amount": 135000
         },
         {
           "code": "ADK",
@@ -294,135 +276,135 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "ADR",
-          "amount": 195000
+          "amount": 135000
         },
         {
           "code": "AK",
-          "amount": 725000
+          "amount": 2174000
         },
         {
           "code": "ANT",
-          "amount": 20190
+          "amount": 13092
         },
         {
           "code": "avk_eget_kapital",
-          "amount": -12.4
+          "amount": 16.7
         },
         {
           "code": "avk_totalt_kapital",
-          "amount": -2.3
+          "amount": 5.6
         },
         {
           "code": "RPE",
-          "amount": 12096
+          "amount": 3292
         },
         {
           "code": "CPE",
-          "amount": 1078
+          "amount": 1881
         },
         {
           "code": "DR",
-          "amount": -7843000
+          "amount": 2632000
         },
         {
           "code": "EKA",
-          "amount": 29.4
+          "amount": 30.2
         },
         {
           "code": "FI",
-          "amount": 3026000
+          "amount": 2775000
         },
         {
           "code": "FK",
-          "amount": -2606000
+          "amount": -441000
         },
         {
           "code": "GG",
-          "amount": 2.4
+          "amount": 2.31
         },
         {
           "code": "KBP",
-          "amount": 48526000
+          "amount": 2045000
         },
         {
           "code": "LG",
-          "amount": 21153000
+          "amount": 6159000
         },
         {
           "code": "loner_ovriga",
-          "amount": 14296000
+          "amount": 18537000
         },
         {
           "code": "loner_styrelse_vd",
-          "amount": 118000
+          "amount": 143000
         },
         {
           "code": "ORS",
-          "amount": -7276000
+          "amount": 3117000
         },
         {
           "code": "resultat_e_avskrivningar",
-          "amount": -7696000
+          "amount": 1868000
         },
         {
           "code": "resultat_e_finansnetto",
-          "amount": -7276000
+          "amount": 4202000
         },
         {
           "code": "RG",
-          "amount": 89.3
+          "amount": 83
         },
         {
           "code": "SAP",
-          "amount": 9778000
+          "amount": 2116000
         },
         {
           "code": "SDI",
-          "amount": 244217000
+          "amount": 43101000
         },
         {
           "code": "SED",
-          "amount": 199998000
+          "amount": 83600000
         },
         {
           "code": "SI",
-          "amount": 244022000
+          "amount": 42966000
         },
         {
           "code": "SEK",
-          "amount": 58856000
+          "amount": 20601000
         },
         {
           "code": "SF",
-          "amount": 4461000
+          "amount": 6288000
         },
         {
           "code": "SFA",
-          "amount": 97924000
+          "amount": 23360000
         },
         {
           "code": "SGE",
-          "amount": 199998000
+          "amount": 83600000
         },
         {
           "code": "SIA",
-          "amount": 6429000
+          "amount": 1158000
         },
         {
           "code": "SIK",
-          "amount": 57835000
+          "amount": 17259000
         },
         {
           "code": "SKG",
-          "amount": 101976000
+          "amount": 55048000
         },
         {
           "code": "SKGKI",
-          "amount": 451000
+          "amount": 0
         },
         {
           "code": "SKO",
-          "amount": -567000
+          "amount": -485000
         },
         {
           "code": "SLG",
@@ -430,7 +412,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "SOM",
-          "amount": 102074000
+          "amount": 60240000
         },
         {
           "code": "SUB",
@@ -438,31 +420,31 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "summa_finansiella_anltillg",
-          "amount": 73553000
+          "amount": 13609000
         },
         {
           "code": "summa_langfristiga_skulder",
-          "amount": 29388000
+          "amount": 0
         },
         {
           "code": "summa_rorelsekostnader",
-          "amount": -251913000
+          "amount": -41233000
         },
         {
           "code": "SV",
-          "amount": 11029000
+          "amount": 14536000
         },
         {
           "code": "SVD",
-          "amount": 17942000
+          "amount": 8593000
         },
         {
           "code": "UTR",
-          "amount": 0
+          "amount": 5835000
         },
         {
           "code": "FSD",
-          "amount": 0
+          "amount": -1085000
         },
         {
           "code": "KB",
@@ -474,11 +456,11 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "TR",
-          "amount": -1.9
+          "amount": 10.8
         },
         {
           "code": "EBITDA",
-          "amount": -7696000
+          "amount": 1868000
         }
       ]
     },
@@ -490,183 +472,183 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
       "items": [
         {
           "code": "ADI",
-          "amount": 17507000
+          "amount": 99000
         },
         {
           "code": "ADK",
-          "amount": -371000
+          "amount": 0
         },
         {
           "code": "ADR",
-          "amount": 17507000
+          "amount": 99000
         },
         {
           "code": "AK",
-          "amount": 725000
+          "amount": 2174000
         },
         {
           "code": "ANT",
-          "amount": 19317
+          "amount": 11631
         },
         {
           "code": "avk_eget_kapital",
-          "amount": 31.9
+          "amount": 18.2
         },
         {
           "code": "avk_totalt_kapital",
-          "amount": 11.7
+          "amount": 6.8
         },
         {
           "code": "RPE",
-          "amount": 15665
+          "amount": 3129
         },
         {
           "code": "CPE",
-          "amount": 1105
+          "amount": 985
         },
         {
           "code": "DR",
-          "amount": 17862000
+          "amount": 2565000
         },
         {
           "code": "EKA",
-          "amount": 30.8
+          "amount": 34
         },
         {
           "code": "FI",
-          "amount": 3740000
+          "amount": 2864000
         },
         {
           "code": "FK",
-          "amount": -3646000
+          "amount": -421000
         },
         {
           "code": "GG",
-          "amount": 2.25
+          "amount": 1.94
         },
         {
           "code": "KBP",
-          "amount": 39701000
+          "amount": 903000
         },
         {
           "code": "LG",
-          "amount": 24832000
+          "amount": 5509000
         },
         {
           "code": "loner_ovriga",
-          "amount": 14503000
+          "amount": 7702000
         },
         {
           "code": "loner_styrelse_vd",
-          "amount": 128000
+          "amount": 41000
         },
         {
           "code": "ORS",
-          "amount": 18759000
+          "amount": 3268000
         },
         {
           "code": "resultat_e_avskrivningar",
-          "amount": 18665000
+          "amount": 1649000
         },
         {
           "code": "resultat_e_finansnetto",
-          "amount": 18759000
+          "amount": 4092000
         },
         {
           "code": "RG",
-          "amount": 84.4
+          "amount": 86.2
         },
         {
           "code": "SAP",
-          "amount": 10178000
+          "amount": 1984000
         },
         {
           "code": "SDI",
-          "amount": 302609000
+          "amount": 36390000
         },
         {
           "code": "SED",
-          "amount": 190958000
+          "amount": 66249000
         },
         {
           "code": "SI",
-          "amount": 285102000
+          "amount": 36291000
         },
         {
           "code": "SEK",
-          "amount": 58766000
+          "amount": 18738000
         },
         {
           "code": "SF",
-          "amount": 4148000
+          "amount": 3788000
         },
         {
           "code": "SFA",
-          "amount": 99366000
+          "amount": 18589000
         },
         {
           "code": "SGE",
-          "amount": 190958000
+          "amount": 66249000
         },
         {
           "code": "SIA",
-          "amount": 6898000
+          "amount": 1234000
         },
         {
           "code": "SIK",
-          "amount": 57745000
+          "amount": 15390000
         },
         {
           "code": "SKG",
-          "amount": 98208000
+          "amount": 40777000
         },
         {
           "code": "SKGKI",
-          "amount": 664000
+          "amount": 0
         },
         {
           "code": "SKO",
-          "amount": -897000
+          "amount": -703000
         },
         {
           "code": "SLG",
-          "amount": 569000
+          "amount": 0
         },
         {
           "code": "SOM",
-          "amount": 91592000
+          "amount": 47660000
         },
         {
           "code": "SUB",
-          "amount": 0
+          "amount": 1072936
         },
         {
           "code": "summa_finansiella_anltillg",
-          "amount": 77171000
+          "amount": 10945000
         },
         {
           "code": "summa_langfristiga_skulder",
-          "amount": 23806000
+          "amount": 0
         },
         {
           "code": "summa_rorelsekostnader",
-          "amount": -283944000
+          "amount": -34741000
         },
         {
           "code": "SV",
-          "amount": 8663000
+          "amount": 12530000
         },
         {
           "code": "SVD",
-          "amount": 15297000
+          "amount": 6410000
         },
         {
           "code": "UTR",
-          "amount": 0
+          "amount": 4750000
         },
         {
           "code": "FSD",
-          "amount": 0
+          "amount": -824000
         },
         {
           "code": "KB",
@@ -678,11 +660,11 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "TR",
-          "amount": 7.4
+          "amount": 12.4
         },
         {
           "code": "EBITDA",
-          "amount": 18665000
+          "amount": 1649000
         }
       ]
     },
@@ -694,7 +676,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
       "items": [
         {
           "code": "ADI",
-          "amount": 10998000
+          "amount": 30000
         },
         {
           "code": "ADK",
@@ -702,135 +684,135 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "ADR",
-          "amount": 10998000
+          "amount": 30000
         },
         {
           "code": "AK",
-          "amount": 725000
+          "amount": 2174000
         },
         {
           "code": "ANT",
-          "amount": 19340
+          "amount": 10448
         },
         {
           "code": "avk_eget_kapital",
-          "amount": 28.3
+          "amount": 16.5
         },
         {
           "code": "avk_totalt_kapital",
-          "amount": 8.7
+          "amount": 6.8
         },
         {
           "code": "RPE",
-          "amount": 15526
+          "amount": 2798
         },
         {
           "code": "CPE",
-          "amount": 1137
+          "amount": 935
         },
         {
           "code": "DR",
-          "amount": 13443000
+          "amount": 2107000
         },
         {
           "code": "EKA",
-          "amount": 25.9
+          "amount": 34.4
         },
         {
           "code": "FI",
-          "amount": 5206000
+          "amount": 2673000
         },
         {
           "code": "FK",
-          "amount": -2753000
+          "amount": -635000
         },
         {
           "code": "GG",
-          "amount": 2.86
+          "amount": 1.91
         },
         {
           "code": "KBP",
-          "amount": 32163000
+          "amount": 753000
         },
         {
           "code": "LG",
-          "amount": 29041000
+          "amount": 3893000
         },
         {
           "code": "loner_ovriga",
-          "amount": 14762000
+          "amount": 6571000
         },
         {
           "code": "loner_styrelse_vd",
-          "amount": 99000
+          "amount": 38000
         },
         {
           "code": "ORS",
-          "amount": 14618000
+          "amount": 2723000
         },
         {
           "code": "resultat_e_avskrivningar",
-          "amount": 12165000
+          "amount": 1302000
         },
         {
           "code": "resultat_e_finansnetto",
-          "amount": 14618000
+          "amount": 3340000
         },
         {
           "code": "RG",
-          "amount": 77.1
+          "amount": 94.2
         },
         {
           "code": "SAP",
-          "amount": 12162000
+          "amount": 2677000
         },
         {
           "code": "SDI",
-          "amount": 300276000
+          "amount": 29234000
         },
         {
           "code": "SED",
-          "amount": 199590000
+          "amount": 58818000
         },
         {
           "code": "SI",
-          "amount": 289278000
+          "amount": 29204000
         },
         {
           "code": "SEK",
-          "amount": 51657000
+          "amount": 17110000
         },
         {
           "code": "SF",
-          "amount": 3512000
+          "amount": 3300000
         },
         {
           "code": "SFA",
-          "amount": 100735000
+          "amount": 15105000
         },
         {
           "code": "SGE",
-          "amount": 199590000
+          "amount": 58818000
         },
         {
           "code": "SIA",
-          "amount": 7553000
+          "amount": 1174000
         },
         {
           "code": "SIK",
-          "amount": 50636000
+          "amount": 13756000
         },
         {
           "code": "SKG",
-          "amount": 112980000
+          "amount": 35105000
         },
         {
           "code": "SKGKI",
-          "amount": 657000
+          "amount": 0
         },
         {
           "code": "SKO",
-          "amount": -1175000
+          "amount": -616000
         },
         {
           "code": "SLG",
@@ -838,39 +820,39 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "SOM",
-          "amount": 98855000
+          "amount": 43713000
         },
         {
           "code": "SUB",
-          "amount": 0
+          "amount": 600000
         },
         {
           "code": "summa_finansiella_anltillg",
-          "amount": 80615000
+          "amount": 8555000
         },
         {
           "code": "summa_langfristiga_skulder",
-          "amount": 22791000
+          "amount": 0
         },
         {
           "code": "summa_rorelsekostnader",
-          "amount": -288111000
+          "amount": -27932000
         },
         {
           "code": "SV",
-          "amount": 11752000
+          "amount": 10651000
         },
         {
           "code": "SVD",
-          "amount": 12567000
+          "amount": 5376000
         },
         {
           "code": "UTR",
-          "amount": 0
+          "amount": 3926000
         },
         {
           "code": "FSD",
-          "amount": 0
+          "amount": -617000
         },
         {
           "code": "KB",
@@ -882,11 +864,11 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "TR",
-          "amount": 5.8
+          "amount": 13.6
         },
         {
           "code": "EBITDA",
-          "amount": 12165000
+          "amount": 1302000
         }
       ]
     },
@@ -898,143 +880,143 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
       "items": [
         {
           "code": "ADI",
-          "amount": 821000
+          "amount": 58000
         },
         {
           "code": "ADK",
-          "amount": 0
+          "amount": -43000
         },
         {
           "code": "ADR",
-          "amount": 821000
+          "amount": 58000
         },
         {
           "code": "AK",
-          "amount": 725000
+          "amount": 2174000
         },
         {
           "code": "ANT",
-          "amount": 18858
+          "amount": 9744
         },
         {
           "code": "avk_eget_kapital",
-          "amount": 16.3
+          "amount": 12
         },
         {
           "code": "avk_totalt_kapital",
-          "amount": 4.6
+          "amount": 5
         },
         {
           "code": "RPE",
-          "amount": 11449
+          "amount": 2477
         },
         {
           "code": "CPE",
-          "amount": 1105
+          "amount": 914
         },
         {
           "code": "DR",
-          "amount": 5256000
+          "amount": 1336000
         },
         {
           "code": "EKA",
-          "amount": 23.1
+          "amount": 35
         },
         {
           "code": "FI",
-          "amount": 9415000
+          "amount": 2158000
         },
         {
           "code": "FK",
-          "amount": -1378000
+          "amount": -415000
         },
         {
           "code": "GG",
-          "amount": 3.33
+          "amount": 1.86
         },
         {
           "code": "KBP",
-          "amount": 38201000
+          "amount": 1603000
         },
         {
           "code": "LG",
-          "amount": 22506000
+          "amount": 3175000
         },
         {
           "code": "loner_ovriga",
-          "amount": 12241000
+          "amount": 5968000
         },
         {
           "code": "loner_styrelse_vd",
-          "amount": 131000
+          "amount": 37000
         },
         {
           "code": "ORS",
-          "amount": 6438000
+          "amount": 1542000
         },
         {
           "code": "resultat_e_avskrivningar",
-          "amount": -1599000
+          "amount": 422000
         },
         {
           "code": "resultat_e_finansnetto",
-          "amount": 6438000
+          "amount": 2165000
         },
         {
           "code": "RG",
-          "amount": 80.5
+          "amount": 265.2
         },
         {
           "code": "SAP",
-          "amount": 10097000
+          "amount": 2704000
         },
         {
           "code": "SDI",
-          "amount": 215905000
+          "amount": 24133000
         },
         {
           "code": "SED",
-          "amount": 171293000
+          "amount": 51769000
         },
         {
           "code": "SI",
-          "amount": 215084000
+          "amount": 24075000
         },
         {
           "code": "SEK",
-          "amount": 39539000
+          "amount": 15492000
         },
         {
           "code": "SF",
-          "amount": 4376000
+          "amount": 2291000
         },
         {
           "code": "SFA",
-          "amount": 85042000
+          "amount": 14016000
         },
         {
           "code": "SGE",
-          "amount": 171293000
+          "amount": 51769000
         },
         {
           "code": "SIA",
-          "amount": 7489000
+          "amount": 918000
         },
         {
           "code": "SIK",
-          "amount": 38518000
+          "amount": 12131000
         },
         {
           "code": "SKG",
-          "amount": 95983000
+          "amount": 10953000
         },
         {
           "code": "SKGKI",
-          "amount": 592000
+          "amount": 0
         },
         {
           "code": "SKO",
-          "amount": -1182000
+          "amount": -206000
         },
         {
           "code": "SLG",
@@ -1042,7 +1024,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "SOM",
-          "amount": 86251000
+          "amount": 37753000
         },
         {
           "code": "SUB",
@@ -1050,31 +1032,31 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "summa_finansiella_anltillg",
-          "amount": 66334000
+          "amount": 8296000
         },
         {
           "code": "summa_langfristiga_skulder",
-          "amount": 25674000
+          "amount": 19311000
         },
         {
           "code": "summa_rorelsekostnader",
-          "amount": -217504000
+          "amount": -23711000
         },
         {
           "code": "SV",
-          "amount": 9009000
+          "amount": 8704000
         },
         {
           "code": "SVD",
-          "amount": 11219000
+          "amount": 4802000
         },
         {
           "code": "UTR",
-          "amount": 0
+          "amount": 3309000
         },
         {
           "code": "FSD",
-          "amount": 0
+          "amount": -623000
         },
         {
           "code": "KB",
@@ -1086,11 +1068,11 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "TR",
-          "amount": 3.6
+          "amount": 10.7
         },
         {
           "code": "EBITDA",
-          "amount": -1599000
+          "amount": 422000
         }
       ]
     },
@@ -1102,143 +1084,143 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
       "items": [
         {
           "code": "ADI",
-          "amount": 7667000
+          "amount": 66000
         },
         {
           "code": "ADK",
-          "amount": -346000
+          "amount": 0
         },
         {
           "code": "ADR",
-          "amount": 7667000
+          "amount": 66000
         },
         {
           "code": "AK",
-          "amount": 725000
+          "amount": 2174000
         },
         {
           "code": "ANT",
-          "amount": 17936
+          "amount": 9782
         },
         {
           "code": "avk_eget_kapital",
-          "amount": 32
+          "amount": 11.3
         },
         {
           "code": "avk_totalt_kapital",
-          "amount": 7.5
+          "amount": 4
         },
         {
           "code": "RPE",
-          "amount": 11329
+          "amount": 2402
         },
         {
           "code": "CPE",
-          "amount": 1011
+          "amount": 885
         },
         {
           "code": "DR",
-          "amount": 8050000
+          "amount": 1116000
         },
         {
           "code": "EKA",
-          "amount": 20.1
+          "amount": 34.2
         },
         {
           "code": "FI",
-          "amount": 735000
+          "amount": 1318000
         },
         {
           "code": "FK",
-          "amount": -1483000
+          "amount": -70000
         },
         {
           "code": "GG",
-          "amount": 3.97
+          "amount": 1.92
         },
         {
           "code": "KBP",
-          "amount": 34909000
+          "amount": 805000
         },
         {
           "code": "LG",
-          "amount": 20168000
+          "amount": 2126000
         },
         {
           "code": "loner_ovriga",
-          "amount": 12325000
+          "amount": 5748000
         },
         {
           "code": "loner_styrelse_vd",
-          "amount": 144000
+          "amount": 36000
         },
         {
           "code": "ORS",
-          "amount": 9677000
+          "amount": 1400000
         },
         {
           "code": "resultat_e_avskrivningar",
-          "amount": 10051000
+          "amount": 639000
         },
         {
           "code": "resultat_e_finansnetto",
-          "amount": 9303000
+          "amount": 1887000
         },
         {
           "code": "RG",
-          "amount": 74.2
+          "amount": 96.7
         },
         {
           "code": "SAP",
-          "amount": 9115000
+          "amount": 2765000
         },
         {
           "code": "SDI",
-          "amount": 203205000
+          "amount": 23496000
         },
         {
           "code": "SED",
-          "amount": 144659000
+          "amount": 48872000
         },
         {
           "code": "SI",
-          "amount": 195538000
+          "amount": 23430000
         },
         {
           "code": "SEK",
-          "amount": 29118000
+          "amount": 14601000
         },
         {
           "code": "SF",
-          "amount": 5032000
+          "amount": 2526000
         },
         {
           "code": "SFA",
-          "amount": 74902000
+          "amount": 13316000
         },
         {
           "code": "SGE",
-          "amount": 144659000
+          "amount": 48872000
         },
         {
           "code": "SIA",
-          "amount": 5927000
+          "amount": 920000
         },
         {
           "code": "SIK",
-          "amount": 28097000
+          "amount": 11234000
         },
         {
           "code": "SKG",
-          "amount": 85140000
+          "amount": 28820000
         },
         {
           "code": "SKGKI",
-          "amount": 424000
+          "amount": 0
         },
         {
           "code": "SKO",
-          "amount": -1627000
+          "amount": -284000
         },
         {
           "code": "SLG",
@@ -1246,7 +1228,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "SOM",
-          "amount": 69757000
+          "amount": 35556000
         },
         {
           "code": "SUB",
@@ -1254,35 +1236,35 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "summa_finansiella_anltillg",
-          "amount": 58135000
+          "amount": 7969000
         },
         {
           "code": "summa_langfristiga_skulder",
-          "amount": 21286000
+          "amount": 0
         },
         {
           "code": "summa_rorelsekostnader",
-          "amount": -193154000
+          "amount": -22857000
         },
         {
           "code": "SV",
-          "amount": 6620000
+          "amount": 7696000
         },
         {
           "code": "SVD",
-          "amount": 10840000
+          "amount": 4427000
         },
         {
           "code": "UTR",
-          "amount": 0
+          "amount": 2686000
         },
         {
           "code": "FSD",
-          "amount": 0
+          "amount": -487000
         },
         {
           "code": "KB",
-          "amount": 374000
+          "amount": 0
         },
         {
           "code": "IAC",
@@ -1290,19 +1272,111 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
         },
         {
           "code": "TR",
-          "amount": 5.3
+          "amount": 8.3
         },
         {
           "code": "EBITDA",
-          "amount": 10051000
+          "amount": 639000
         }
       ]
     }
   ],
-  "fetchedAt": "2026-11-22T21:12:47.945891Z",
-  "firstSeen": "2026-11-18",
-  "lastSeen": "2026-11-22",
-  "daysTracked": 4
+  "fetchedAt": "2026-12-01T00:22:41.059592Z",
+  "ceo": "Verkställande direktör",
+  "ceoTitle": "Verkställande direktör",
+  "ceoName": "Anders Rasool Carp",
+  "boardTitles": [
+    "Ordförande",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Ledamot",
+    "Suppleant",
+    "Suppleant",
+    "Suppleant"
+  ],
+  "boardMembers": [
+    {
+      "name": "Anders Rasool Carp",
+      "role": "Extern vice verkställande direktör"
+    },
+    {
+      "name": "Göran Urban Lennart Andersson",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Lena Ann Margret Erixon",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Nils Gunnar Magnus Gustafsson",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Olof Henrik Gudmund Henriksson",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Danica Kragic Jensfelt",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Johan Olof Menckel",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Tina Mikkelsen",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Bert Åke Stefan Nordberg",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Erika Johanna Söderberg Johnsson",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Claes Vilhelm Sebastian Tham",
+      "role": "Ledamot"
+    },
+    {
+      "name": "Bo Anders Ynnerman",
+      "role": "Ledamot"
+    },
+    {
+      "name": "David Joakim Davidsson Truuberg",
+      "role": "Suppleant"
+    },
+    {
+      "name": "Nils Robert Mikael Hellgren",
+      "role": "Suppleant"
+    },
+    {
+      "name": "Per Lars Mauritz Svensson",
+      "role": "Suppleant"
+    }
+  ],
+  "fTaxRegistered": true,
+  "fTaxDescription": "Ja, registrerad för F-skatt",
+  "vatRegistered": true,
+  "payrollTaxRegistered": true,
+  "shareCapitalKSEK": 2173534,
+  "numberOfSubsidiaries": 34,
+  "numberOfCompaniesInGroup": 70,
+  "url": "https://www.allabolag.se/5560360793",
+  "firstSeen": "2026-11-19",
+  "lastSeen": "2026-12-01",
+  "daysTracked": 12
 }
 ```
 
