@@ -1281,7 +1281,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
       ]
     }
   ],
-  "fetchedAt": "2026-12-01T00:22:41.059592Z",
+  "fetchedAt": "2026-12-01T00:48:48.890297Z",
   "ceo": "Verkställande direktör",
   "ceoTitle": "Verkställande direktör",
   "ceoName": "Anders Rasool Carp",
