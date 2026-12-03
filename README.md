@@ -2,7 +2,7 @@
 
 Get Swedish companies from allabolag.se as a spreadsheet: organisation number, industry (SNI code), address, employees, revenue, profit, equity ratio, growth, CEO and board roles, and the tax and VAT registration status. Search by name or keyword, list every company in an industry and region, or follow the companies registered in Sweden this week.
 
-**Run it in the cloud, no setup:** [https://apify.com/redomic/allabolag-company-scraper](https://apify.com/redomic/allabolag-company-scraper). Works on Apify's free plan; about $1.20 per 1,000 results
+**Run it in the cloud, no setup:** [https://apify.com/redomic/allabolag-company-scraper](https://apify.com/redomic/allabolag-company-scraper). Works on Apify's free plan; about $0.40 per 1,000 results
 (less on paid plans). Schedules, API, webhooks and CSV/Excel/JSON export are built in.
 
 ## What you get
@@ -20,7 +20,7 @@ Every company registered under SNI 62.10 (software development), sorted by reven
 
 The first run keeps this table clean. Save it as a scheduled task and every later run adds `firstSeen`, `lastSeen` and `daysTracked` in a separate History view, keeping the original `firstSeen`, moving `lastSeen` to the new date and growing `daysTracked`, so a list tells you how long you have been following each prospect. That history is ours, collected run by run in a named key-value store; it is not a field allabolag publishes and cannot be backfilled from a single scrape. Sole traders are left out, so no personal identity number is stored.
 
-Each row also carries the legal form, registration date, status, full address, county, SNI code and name, a company description, estimated turnover, turnover year, gazelle and mortgage flags, revenue and profit growth, share capital, F-tax, VAT and payroll registration, payment remarks, parent company, the CEO and chair, and the last few years of accounts. The figures come in kSEK, as allabolag shows them. Company rows also carry `currency`, the reporting currency allabolag publishes with those figures (`SEK` in the Swedish register), including rows straight from a search before any detail fetch. That way a revenue or profit column never leaves a buyer guessing what it is denominated in, in the dataset and in the downloaded files.
+Each row also carries the legal form, registration date, foundation year, status, full address, county, SNI code and name, a company description, estimated turnover, turnover year, gazelle and mortgage flags, revenue and profit growth, share capital, F-tax, VAT and payroll registration, payment remarks, parent company, the CEO and chair, and the last few years of accounts. The figures come in kSEK, as allabolag shows them. Company rows also carry `currency`, the reporting currency allabolag publishes with those figures (`SEK` in the Swedish register), including rows straight from a search before any detail fetch. That way a revenue or profit column never leaves a buyer guessing what it is denominated in, in the dataset and in the downloaded files.
 
 Rows also carry `industries`: every SNI industry branch the company is registered under, not just the main one in `sniCode`, so you can screen by a secondary activity. It is left off rows where the source publishes no branch data; for Ericsson AB (org 5560566258) a detail run returns:
 
@@ -78,6 +78,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
 {
   "orgNumber": "5560360793",
   "name": "SAAB Aktiebolag",
+  "legalName": "SAAB Aktiebolag",
   "legalForm": "Publikt aktiebolag",
   "companyFormCode": "Publikt aktiebolag",
   "status": "ACTIVE",
@@ -171,6 +172,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
   ],
   "marketingProtection": false,
   "registeredDate": "1937-04-26",
+  "foundationYear": 1937,
   "address": "Bröderna Ugglas Gata",
   "postalCode": "581 88",
   "postPlace": "Linköping",
@@ -1281,7 +1283,7 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
       ]
     }
   ],
-  "fetchedAt": "2026-12-01T00:48:48.890297Z",
+  "fetchedAt": "2026-12-03T00:15:29.334587Z",
   "ceo": "Verkställande direktör",
   "ceoTitle": "Verkställande direktör",
   "ceoName": "Anders Rasool Carp",
@@ -1375,8 +1377,8 @@ Real rows from a recent run: [`sample.json`](sample.json) · [`sample.csv`](samp
   "numberOfCompaniesInGroup": 70,
   "url": "https://www.allabolag.se/5560360793",
   "firstSeen": "2026-11-19",
-  "lastSeen": "2026-12-01",
-  "daysTracked": 12
+  "lastSeen": "2026-12-03",
+  "daysTracked": 14
 }
 ```
 

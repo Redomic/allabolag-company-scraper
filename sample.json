@@ -2,6 +2,7 @@
   {
     "orgNumber": "5560360793",
     "name": "SAAB Aktiebolag",
+    "legalName": "SAAB Aktiebolag",
     "legalForm": "Publikt aktiebolag",
     "companyFormCode": "Publikt aktiebolag",
     "status": "ACTIVE",
@@ -95,6 +96,7 @@
     ],
     "marketingProtection": false,
     "registeredDate": "1937-04-26",
+    "foundationYear": 1937,
     "address": "Bröderna Ugglas Gata",
     "postalCode": "581 88",
     "postPlace": "Linköping",
@@ -1205,7 +1207,7 @@
         ]
       }
     ],
-    "fetchedAt": "2026-12-01T00:48:48.890297Z",
+    "fetchedAt": "2026-12-03T00:15:29.334587Z",
     "ceo": "Verkställande direktör",
     "ceoTitle": "Verkställande direktör",
     "ceoName": "Anders Rasool Carp",
@@ -1299,12 +1301,13 @@
     "numberOfCompaniesInGroup": 70,
     "url": "https://www.allabolag.se/5560360793",
     "firstSeen": "2026-11-19",
-    "lastSeen": "2026-12-01",
-    "daysTracked": 12
+    "lastSeen": "2026-12-03",
+    "daysTracked": 14
   },
   {
     "orgNumber": "5560566258",
     "name": "Ericsson AB",
+    "legalName": "Ericsson AB",
     "legalForm": "Aktiebolag",
     "companyFormCode": "Aktiebolag",
     "status": "ACTIVE",
@@ -1400,6 +1403,7 @@
     ],
     "marketingProtection": false,
     "registeredDate": "1952-03-11",
+    "foundationYear": 1952,
     "address": "Torshamnsgatan 21",
     "postalCode": "164 80",
     "postPlace": "Stockholm",
@@ -2495,7 +2499,7 @@
         ]
       }
     ],
-    "fetchedAt": "2026-12-01T00:48:50.272906Z",
+    "fetchedAt": "2026-12-03T00:15:28.907945Z",
     "ceo": "Verkställande direktör",
     "ceoTitle": "Verkställande direktör",
     "ceoName": "Per Gunnar Löfgren",
@@ -2588,12 +2592,13 @@
     ],
     "url": "https://www.allabolag.se/foretag/ericsson-ab/kista/internet-konsulter-operat%C3%B6rer/2JYM8DUI5YFHL",
     "firstSeen": "2026-11-18",
-    "lastSeen": "2026-12-01",
-    "daysTracked": 13
+    "lastSeen": "2026-12-03",
+    "daysTracked": 15
   },
   {
     "orgNumber": "5567370431",
     "name": "Klarna Bank AB",
+    "legalName": "Klarna Bank AB",
     "marketingProtection": false,
     "address": "Sveavägen 46",
     "postalCode": "111 34",
@@ -2610,12 +2615,13 @@
     "accountsScope": "legal_entity",
     "url": "https://www.allabolag.se/5567370431",
     "firstSeen": "2026-11-18",
-    "lastSeen": "2026-12-01",
-    "daysTracked": 13
+    "lastSeen": "2026-12-03",
+    "daysTracked": 15
   },
   {
     "orgNumber": "5562309004",
     "name": "Avida Bank AB (publ)",
+    "legalName": "Avida Bank AB (publ)",
     "marketingProtection": false,
     "address": "Södermalmsallén 36",
     "postalCode": "100 64",
@@ -2634,12 +2640,13 @@
     "accountsScope": "legal_entity",
     "url": "https://www.allabolag.se/5562309004",
     "firstSeen": "2026-11-18",
-    "lastSeen": "2026-12-01",
-    "daysTracked": 13
+    "lastSeen": "2026-12-03",
+    "daysTracked": 15
   },
   {
     "orgNumber": "5590089800",
     "name": "Qred Bank AB",
+    "legalName": "Qred Bank AB",
     "logo": "https://www.allabolag.se/images/7079978",
     "marketingProtection": false,
     "address": "Drottninggatan 98",
@@ -2661,7 +2668,7 @@
     "website": "https://www.qred.se/",
     "url": "https://www.allabolag.se/5590089800",
     "firstSeen": "2026-11-18",
-    "lastSeen": "2026-12-01",
-    "daysTracked": 13
+    "lastSeen": "2026-12-03",
+    "daysTracked": 15
   }
 ]
